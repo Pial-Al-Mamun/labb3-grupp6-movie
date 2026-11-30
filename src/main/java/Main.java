@@ -1,9 +1,11 @@
 import data.ComedyMovie;
 import data.DramaMovie;
 import data.HorrorMovie;
+import data.ActionMovie;
 import storage.ComedyMovieStorage;
 import storage.DramaMovieStorage;
 import storage.HorrorMovieStorage;
+import storage.ActionMovieStorage;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -14,6 +16,7 @@ public class Main {
         var horrorStorage = new HorrorMovieStorage(Path.of("data", "horror-movies.json"));
         var dramaStorage = new DramaMovieStorage(Path.of("data", "drama-movies.json"));
         var comedyStorage = new ComedyMovieStorage(Path.of("data", "comedy-movies.json"));
+        var actionStorage = new ActionMovieStorage(Path.of("data", "action-movies.json"));
 
         horrorStorage.save(new HorrorMovie(1, "The Shining"));
         horrorStorage.save(new HorrorMovie(2, "Hereditary"));
@@ -32,6 +35,12 @@ public class Main {
         comedyStorage.save(new ComedyMovie(3, "Monty Python and the Holy Grail"));
         comedyStorage.save(new ComedyMovie(4, "Airplane!"));
         comedyStorage.save(new ComedyMovie(5, "Step Brothers"));
+
+        actionStorage.save(new ActionMovie(1, "Die Hard"));
+        actionStorage.save(new ActionMovie(2, "Mad Max: Fury Road"));
+        actionStorage.save(new ActionMovie(3, "John Wick"));
+        actionStorage.save(new ActionMovie(4, "The Dark Knight"));
+        actionStorage.save(new ActionMovie(5, "Gladiator"));
     }
 
 }
